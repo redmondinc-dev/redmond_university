@@ -69,7 +69,6 @@
         padding: clamp(18px, 3vw, 28px) clamp(28px, 5vw, 52px);
         background: var(--teal);
         color: #fff;
-        max-height: 280px;
         opacity: 1;
         transition: max-height 360ms cubic-bezier(.22, 1, .36, 1), padding 360ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
       }
@@ -85,11 +84,13 @@
 
       .hero-copy {
         max-width: 68ch;
-        margin: 14px 0 0;
+        margin: 8px 0 0;
         color: #e7f3f2;
-        font-size: clamp(0.96rem, 1.5vw, 1.08rem);
-        line-height: 1.65;
+        font-size: clamp(0.88rem, 1.3vw, 0.97rem);
+        line-height: 1.4;
       }
+
+      .hero-copy + .hero-copy { margin-top: 4px; }
 
       .content {
         min-height: 0;
@@ -480,7 +481,7 @@
         .module.has-open { grid-template-rows: 0 auto; }
         .hero { max-height: none; padding: 16px 18px; }
         .hero h1 { font-size: clamp(1.35rem, 5.8vw, 1.8rem); line-height: 1.12; }
-        .hero-copy { margin-top: 8px; font-size: 0.85rem; line-height: 1.45; }
+        .hero-copy { margin-top: 6px; font-size: 0.8rem; line-height: 1.35; }
         .content { padding: 12px; }
         .intro-row { margin-bottom: 10px; }
         .intro-row p { font-size: 0.8rem; }
@@ -517,7 +518,9 @@
     <main class="module">
       <header class="hero">
         <h1>Natural Flavors in <span>Re-Lyte</span></h1>
-        <p class="hero-copy">A transparent look at why we use natural flavors, how they are made, and the quality standards behind every Re-Lyte flavor.</p>
+        <p class="hero-copy">At Redmond, we’re committed to creating simple, clean, real, and accessible products that taste great and support your health. We use only ingredients that uphold this commitment.</p>
+        <p class="hero-copy">We get quite a few questions about the natural flavors in Re-Lyte, what they contain, and why we use them.</p>
+        <p class="hero-copy">To explain this, we’ll have to get a little science-y for a minute.</p>
       </header>
 
       <section class="content" aria-label="Natural flavor information">
@@ -531,7 +534,7 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-why" aria-expanded="false" aria-controls="panel-why">
               <span class="number" aria-hidden="true">01</span>
-              <span class="label"><strong>Why do we use natural flavors?</strong><small>Quality, taste, and accessibility</small></span>
+              <span class="label"><strong>Why Do We Use Natural Flavors?</strong></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-why" role="region" aria-labelledby="trigger-why" inert>
@@ -550,7 +553,7 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-how" aria-expanded="false" aria-controls="panel-how">
               <span class="number" aria-hidden="true">02</span>
-              <span class="label"><strong>How natural flavors work</strong><small>Sources, extraction, and proprietary blends</small></span>
+              <span class="label"><strong>How Natural Flavors Work</strong></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-how" role="region" aria-labelledby="trigger-how" inert>
@@ -561,6 +564,7 @@
                 <p>To keep these flavors stable, natural flavors can include 80% to 90% non-flavor ingredients like solvents, preservatives, or emulsifiers like propylene glycol or maltodextrin.</p>
                 <p>Because these blends are proprietary to the flavor houses, we don’t know exactly what the Re-Lyte natural flavors are made of. This is why some people avoid natural flavoring.</p>
                 <p>We can, however, request information from our flavor house about specific ingredients, and we’ve worked closely with our suppliers to meet our quality standards.</p>
+                <p>Here is what we know about the natural flavors in Re-Lyte.</p>
               </div></div>
             </div>
           </article>
@@ -568,19 +572,23 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-inside" aria-expanded="false" aria-controls="panel-inside">
               <span class="number" aria-hidden="true">03</span>
-              <span class="label"><strong>What they contain</strong><small>Solvents, essential oils, and emulsifiers</small></span>
+              <span class="label"><strong>Natural Flavor Ingredients in Re-Lyte</strong></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-inside" role="region" aria-labelledby="trigger-inside" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <p>Here is what we know about the natural flavors in Re-Lyte.</p>
+                <h3>Solvents</h3>
                 <p>The natural flavors in Re-Lyte do contain solvents, which play an important role in the extraction process.</p>
                 <p>Extraction solvents are substances used to pull out specific ingredients or flavors from plants, herbs, or other raw materials in food and drink production. Imagine making vanilla extract: you’d soak vanilla beans in alcohol, which acts as a solvent to break down the beans and release the flavor into the liquid.</p>
                 <p>Similarly, in large-scale food production, solvents like water, alcohol, or certain oils can be used to extract flavors, colors, or nutrients. Once they’ve done their job, most of the solvent is usually removed, leaving behind the concentrated ingredient that’s added to the final product.</p>
                 <p>Each Re-Lyte flavor uses a unique combination of solvents to extract natural flavors effectively.</p>
                 <p>Our natural flavors typically use water, ethanol, and sometimes supercritical CO2 as extraction solvents, depending on the specific flavor.</p>
                 <p>All the solvents in our natural flavors are used in accordance with good manufacturing practices and FDA guidelines to ensure they are safe, consistently produced, and meet quality standards.</p>
+                <h3>Some fruit ingredients</h3>
+                <p>Re-Lyte does contain some ingredients derived from fruits. That being said, if you’re allergic to a fruit listed in a Re-Lyte flavor such as strawberry (mixed berry, strawberry lemonade) or pineapple (piña colada, pineapple orange), it’s a good idea to avoid that flavor.</p>
+                <h3>Essential Oils</h3>
                 <p>Essential oils are also present in natural flavors as the end products of flavor extraction. For example, lime flavor is predominantly lime essential oil.</p>
+                <h3>Corn</h3>
                 <p>Re-Lyte natural flavors contain trace amounts of non-GMO corn and tapioca maltodextrin, which serve as emulsifiers.</p>
               </div></div>
             </div>
@@ -589,7 +597,7 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-no" aria-expanded="false" aria-controls="panel-no">
               <span class="number" aria-hidden="true">04</span>
-              <span class="label"><strong>What they do not contain</strong><small>Our standards and ingredient no-gos</small></span>
+              <span class="label"><strong>What Re-Lyte Natural Flavors Do NOT Contain</strong></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-no" role="region" aria-labelledby="trigger-no" inert>
@@ -614,7 +622,7 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-bottom-line" aria-expanded="false" aria-controls="panel-bottom-line">
               <span class="number" aria-hidden="true">05</span>
-              <span class="label"><strong>The pros outweigh the cons</strong><small>Our bottom line and flavor-free alternatives</small></span>
+              <span class="label"><strong>The Pros Outweigh the Cons</strong></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-bottom-line" role="region" aria-labelledby="trigger-bottom-line" inert>
