@@ -177,3 +177,9 @@
 .pasture>.launch-screen .launch-card{width:auto;padding:0;background:transparent;box-shadow:none}
 .pasture>.launch-screen .launch-card>:not(.action){display:none}
 .pasture>.launch-screen .action{pointer-events:auto;width:180px;margin:0;justify-content:center;gap:26px;padding:16px 22px;border-radius:10px;box-shadow:0 12px 30px #17352f55;font-size:16px}
+
+#task-copy{display:block;overflow:visible}
+.tool-bay:has(.food-grid){flex:none;align-content:start}
+.food-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;max-height:none;overflow:visible;touch-action:auto;padding:0}
+.food-grid .food-choice{touch-action:auto}
+.food-grid .food-choice span{display:block;overflow-wrap:anywhere}

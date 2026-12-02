@@ -1,20 +1,21 @@
-document.body.insertAdjacentHTML('afterbegin',`<div class="launch-screen" id="launch-screen"><div class="launch-card"><p class="kicker">DOLLY'S DAILY CARE</p><h1>A day with Dolly</h1><p>Care for Dolly from sunrise to golden hour.</p><button id="open-story" class="action" type="button">Start <span>→</span></button></div></div><div class="story-modal dismissed" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title"><div class="story-panel"><p class="kicker">DOLLY'S DAILY CARE</p><h1 id="story-title">Meet Dolly</h1><div class="official-copy"><p><strong>Dolly is a beautiful Jersey cow who carries the A2/A2 gene and produces rich, A2/A2 milk.</strong></p><p><strong>Help us take care of Dolly so she can stay healthy, happy, and produce nutritious raw milk.</strong></p><p><strong>Dolly needs nutritious food, water, companionship, health care, and shelter. And of course, don’t forget to milk her!&nbsp;</strong></p><p><strong>Let’s get started.&nbsp;</strong></p></div><button id="start-day" class="action" type="button">Start Dolly's day <span>→</span></button></div></div><div class="finish-celebration dismissed" id="finish-celebration" role="dialog" aria-modal="true" aria-labelledby="finish-title"><div class="confetti" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="finish-panel"><span class="finish-medal">★</span><p class="kicker">DOLLY'S DAY IS COMPLETE</p><h2 id="finish-title">Great work, farmer!</h2><p>Dolly is healthy, happy, and ready to enjoy the golden hour.</p><div class="finish-milk">🥛 <strong>Fresh A2/A2 milk</strong></div><button id="play-again" class="action" type="button">Play again <span>↻</span></button></div></div>`);
+document.body.insertAdjacentHTML('afterbegin',`<div class="launch-screen" id="launch-screen"><div class="launch-card"><p class="kicker">DOLLY'S DAILY CARE</p><h1>A day with Dolly</h1><p>Care for Dolly from sunrise to golden hour.</p><button id="open-story" class="action" type="button">Start <span>→</span></button></div></div><div class="story-modal dismissed" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title"><div class="story-panel"><p class="kicker">DOLLY'S DAILY CARE</p><h1 id="story-title">Meet Dolly</h1><div class="official-copy"><p><strong>Dolly is a beautiful Jersey cow who carries the A2/A2 gene and produces rich, A2/A2 milk.</strong></p><p><strong>Help us take care of Dolly so she can stay healthy, happy, and produce nutritious raw milk.</strong></p><p><strong>Dolly needs nutritious food, water, companionship, health care, and shelter. And of course, don’t forget to milk her!&nbsp;</strong></p><p><strong>Let’s get started.&nbsp;</strong></p></div><button id="start-day" class="action" type="button">Start Dolly's day <span>→</span></button></div></div><div class="finish-celebration dismissed" id="finish-celebration" role="dialog" aria-modal="true" aria-labelledby="finish-title"><div class="confetti" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="finish-panel"><span class="finish-medal">★</span><p class="kicker">DOLLY'S DAY IS COMPLETE</p><h2 id="finish-title">Great work, farmer!</h2><p>Dolly is healthy, happy, and ready to enjoy the golden hour.</p><div class="finish-milk">🥛 <strong>Fresh A2/A2 milk</strong></div><button id="play-again" class="action" type="button">Finish <span>↻</span></button></div></div>`);
 
 // One day with Dolly, in the order of the original copy. `kind` picks the interaction:
 // rub (drag a cloth on the udder) · milk (pull the udder) · food (pick the ration)
 // · water (hose the trough) · friends (call a friend) · shelter (tap the barn).
 const steps=[
- {id:'clean',short:'Clean',kind:'rub',time:'4:30 AM',scene:'EARLY MORNING',alarm:true,title:'Clean her teats',copy:"It’s 4:30 am. Time to milk Dolly! Don’t forget to clean her teats with iodine.",tip:'First cleaning',tool:'cloth',label:'Clean cloth',art:'assets/tools/clean-cloth.png',speech:'Mooooorning!'},
- {id:'iodine',short:'Iodine',kind:'rub',time:'4:30 AM',scene:'EARLY MORNING',title:'Clean with iodine',copy:"Now the iodine cloth. Clean teats help protect Dolly and keep the milk clean.",tip:'Iodine cleaning',tool:'cloth iodine-cloth',label:'Iodine cloth',art:'assets/tools/iodine-cloth.png',speech:'Moo… that tickles!'},
- {id:'milk',short:'Milk',kind:'milk',time:'4:45 AM',scene:'EARLY MORNING',title:'Milk Dolly',copy:'Milk Dolly by hand. Slide down repeatedly, just like hand milking.',tip:'Slide down repeatedly, just like hand milking.',speech:'Moooo!'},
- {id:'food',short:'Breakfast',kind:'food',time:'10:00 AM',scene:'BREAKFAST TIME',title:'Breakfast: what should she eat?',copy:'It’s 10am! Time for Dolly’s breakfast! What should she eat?',tip:'(Stomach rumbles)',speech:'Mmmmooo!'},
- {id:'water',short:'Water',kind:'water',time:'11:30 AM',scene:'LATE MORNING',title:'Dolly needs water',copy:'What does Dolly need? Her trough is empty and she is panting. Dolly needs water!',tip:'A cow drinks 30–50 gallons of water a day.',label:'Water hose',art:'assets/tools/water-hose.png',speech:'Pant… pant… 💧'},
- {id:'friends',short:'Friends',kind:'friends',time:'12:30 PM',scene:'MIDDAY',title:'Dolly needs friends',copy:'What does Dolly need? She looks sad and lonely. Cows are herd animals — Dolly needs friends!',tip:'Cows form close friendships and get stressed when alone.',speech:'…'},
- {id:'shelter',short:'Shelter',kind:'shelter',time:'2:00 PM',scene:'AFTERNOON STORM',title:'Dolly needs shelter',copy:'What does Dolly need? It’s raining hard! Tap the barn so Dolly can take shelter.',tip:'Shade in the heat and a dry barn in the rain keep Dolly comfortable.',speech:'Brrr… it’s raining!'},
- {id:'milk-pm',short:'Milk',kind:'milk',time:'4:30 PM',scene:'LATE AFTERNOON',alarm:true,title:'Second milking',copy:'4:30 pm. It’s time for the second milking of the day! Dolly’s udder is full — she looks a little desperate.',tip:'Cows are milked twice a day: 4:30 am and 4:30 pm.',speech:'Moooo! Hurry, please!'}
+ {id:'clean',short:'Clean',kind:'rub',time:'4:30 AM',scene:'EARLY MORNING',alarm:true,title:"Clean Dolly’s Teats",copy:"Use a warm cloth to clean any debris off Dolly’s udder.",done:"Clean milk starts with clean udders!",tip:'First cleaning',tool:'cloth',label:'Clean cloth',art:'assets/tools/clean-cloth.png',speech:'Mooooorning!'},
+ {id:'iodine',short:'Iodine',kind:'rub',time:'4:30 AM',scene:'EARLY MORNING',title:"Clean with Iodine",copy:"Iodine gently disinfects the teats.",done:"Dolly is ready to be milked!",tip:'Iodine cleaning',tool:'cloth iodine-cloth',label:'Iodine cloth',art:'assets/tools/iodine-cloth.png',speech:'Moo… that tickles!'},
+ {id:'milk',short:'Milk',kind:'milk',time:'4:30 AM',scene:'EARLY MORNING',title:"Milk Dolly",copy:"Dolly gives on average 3–4 gallons of milk per milking!",done:"Dolly can rest comfortably during the day with an empty udder.",tip:'Slide down repeatedly, just like hand milking.',speech:'Moooo!'},
+ {id:'food',short:'Breakfast',kind:'food',time:'10:00 AM',scene:'BREAKFAST TIME',title:"Breakfast: what should she eat?",copy:"It’s 10 am! Choose the foods Redmond uses to feed Dolly.",done:"A balanced breakfast helps Dolly stay healthy and supports the quality of her milk.",tip:'(Stomach rumbles)',speech:'Mmmmooo!'},
+ {id:'water',short:'Water',kind:'water',time:'11:30 AM',scene:'LATE MORNING',title:"Dolly needs water",copy:"Dairy cows drink 30–50 gallons of water every day!",done:"Providing free-choice electrolytes as well as fresh water keeps Dolly hydrated.",tip:'A cow drinks 30–50 gallons of water a day.',label:'Water hose',art:'assets/tools/water-hose.png',speech:'Pant… pant… 💧'},
+ {id:'friends',short:'Friends',kind:'friends',time:'12:30 PM',scene:'MIDDAY',title:"Dolly needs friends",copy:"Cows are herd animals and need other cows to stay happy and healthy.",done:"Dolly is a social creature and enjoys eating and going for water with other cows.",tip:'Cows form close friendships and get stressed when alone.',speech:'…'},
+ {id:'shelter',short:'Shelter',kind:'shelter',time:'2:00 PM',scene:'AFTERNOON STORM',title:"Dolly needs shelter",copy:"It’s important to give Dolly options so she can choose where she’s comfortable.",done:"Some cows actually enjoy standing or lying in the rain!",tip:'Shade in the heat and a dry barn in the rain keep Dolly comfortable.',speech:'Brrr… it’s raining!'},
+ {id:'milk-pm',short:'Milk',kind:'milk',time:'4:30 PM',scene:'LATE AFTERNOON',alarm:true,title:"Second milking",copy:"It’s 4:30 pm. We’ve cleaned Dolly’s teats again and disinfected them with iodine. She’s ready for her second milking!",done:"Now Dolly can rest all evening with an empty udder.",tip:'Cows are milked twice a day: 4:30 am and 4:30 pm.',speech:'Moooo! Hurry, please!'}
 ];
-const goodFoods=['Pasture','Fodder','Organic alfalfa hay','Redmond conditioner','Sprouted barley (for treats!)','Redmond Real Salt','Molasses'];
-const badFoods=['Corn','Soybeans','Spent grain from liquor and ethanol production','Candy bars','Potatoes','Bakery remnants'];
+const goodFoods=['Hydroponic fodder','Organic alfalfa hay','Redmond Conditioner®','Rolled barley','Redmond 10 Fine®','Non-GMO molasses'];
+const badFoods=['Corn','Candy bars'];
+const foodAtlasSlots=[null,...goodFoods,'Corn',null,null,'Candy bars'];
 const allFoods=[...goodFoods,...badFoods];
 let foodOrder=[...allFoods];
 let current=0,progress=0,dragging=false,dragOffset={x:0,y:0},audioContext,lastPoint=null,milkPulls=0,foodSelected=new Set(),wrongFood=null,stepDone=false;
@@ -63,7 +64,7 @@ function bindMilking(){const hotspot=document.querySelector('.udder-hotspot'),st
 function completeMilking(){if(stepDone)return;dragging=false;$('udder-target').classList.add('complete');document.querySelector('.udder-hotspot').disabled=true;document.querySelector('.milk-stream').classList.remove('flowing');act('udder-empty');completeStep('Moooo! What a relief!')}
 
 // ---- food -----------------------------------------------------------------------------
-function foodArt(food){const index=allFoods.indexOf(food);return `<i class="food-art" style="--c:${index%4};--r:${Math.floor(index/4)}"></i>`}
+function foodArt(food){const index=foodAtlasSlots.indexOf(food);return `<i class="food-art" style="--c:${index%4};--r:${Math.floor(index/4)}"></i>`}
 function shuffleFoods(){
  foodOrder=[...allFoods];
  for(let i=foodOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[foodOrder[i],foodOrder[j]]=[foodOrder[j],foodOrder[i]]}
@@ -74,14 +75,11 @@ function renderFood(message='Choose foods and place them in Dolly’s feeder.'){
  if(firstLoad){foodSelected.clear();wrongFood=null;shuffleFoods();act('front');rumble()}
  setDolly(wrongFood?'bad':'lowered');
  $('udder-target').innerHTML=`<div class="trough-food">${[...foodSelected].map(food=>`<span title="${food}">${foodArt(food)}</span>`).join('')}${wrongFood?`<button class="trough-wrong" id="remove-wrong" type="button" aria-label="Remove ${wrongFood}">${foodArt(wrongFood)}<b>×</b></button>`:''}</div>`;
- // Note: no `disabled` here — iOS swallows touches on disabled buttons, which would stop the
- // sideways scroll whenever a finger lands on an already-chosen food. We gate clicks in JS instead.
  setToolBay(`<div class="food-grid">${foodOrder.map(food=>`<button class="food-choice ${foodSelected.has(food)?'selected':''} ${wrongFood===food?'wrong':''}" data-food="${food}" type="button" aria-disabled="${wrongFood||foodSelected.has(food)?'true':'false'}">${foodArt(food)}<span>${food}</span></button>`).join('')}</div>`);
  $('instruction').innerHTML=`<span>${wrongFood?'!':'♪'}</span> ${message}`;
  setStatus(wrongFood?'Remove the wrong food from Dolly’s feeder.':'Dolly’s stomach is rumbling.');
  if(wrongFood){$('speech').textContent='Moo… no thanks!';act('bad');$('remove-wrong').addEventListener('click',()=>{wrongFood=null;$('speech').textContent='Moooo!';renderFood('Good catch. Keep building Dolly’s ration.')});return}
- dragScroll(document.querySelector('.food-grid'));
- document.querySelectorAll('.food-choice').forEach(button=>button.addEventListener('click',()=>{if(button.getAttribute('aria-disabled')==='true'||button.dataset.dragged)return;const food=button.dataset.food;if(badFoods.includes(food)){wrongFood=food;tone(180,.045,.2);renderFood('That food does not belong. Tap it in the feeder to remove it.');return}foodSelected.add(food);tone(520,.025,.08);renderFood(`${foodSelected.size} of ${goodFoods.length} correct foods are in the feeder.`);act('eat');if(foodSelected.size===goodFoods.length)completeStep('Mmmm… delicious!','Feed Dolly')}));
+ document.querySelectorAll('.food-choice').forEach(button=>button.addEventListener('click',()=>{if(button.getAttribute('aria-disabled')==='true')return;const food=button.dataset.food;if(badFoods.includes(food)){wrongFood=food;tone(180,.045,.2);renderFood('That food does not belong. Tap it in the feeder to remove it.');return}foodSelected.add(food);tone(520,.025,.08);renderFood(`${foodSelected.size} of ${goodFoods.length} correct foods are in the feeder.`);act('eat');if(foodSelected.size===goodFoods.length)completeStep('Mmmm… delicious!','Feed Dolly')}));
 }
 
 // ---- water ----------------------------------------------------------------------------
@@ -118,9 +116,6 @@ function renderShelter(){
   setTimeout(()=>{$('pasture').classList.remove('raining');$('speech').textContent='The storm passed!';$('scene-label').textContent='AFTERNOON · CLEAR';act('return');setTimeout(()=>completeStep('Moo! Dry and cozy!'),3600)},4200)},{once:true});
 }
 
-// Mouse/trackpad drag-to-scroll for the food strip. Touch is left to the browser's native
-// panning (touch-action: pan-x), so this only handles mouse pointers.
-function dragScroll(el){if(!el)return;let startX=0,startLeft=0,moved=false,active=false;el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;active=true;moved=false;startX=e.clientX;startLeft=el.scrollLeft});el.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;if(moved){el.scrollLeft=startLeft-dx;e.preventDefault()}});const stop=e=>{if(!active)return;active=false;if(moved){const b=e.target.closest?.('.food-choice');if(b){b.dataset.dragged='1';setTimeout(()=>delete b.dataset.dragged,0)}}};el.addEventListener('pointerup',stop);el.addEventListener('pointerleave',stop);el.addEventListener('pointercancel',stop)}
 // ---- shared gesture: drag a tool over a target ----------------------------------------
 function bindGesture(target,onDone,opts={}){
  const tool=$('care-tool');
@@ -139,7 +134,7 @@ function completeStep(speech='Mooo, thank you!',nextLabel){
  const step=steps[current];
  $('instruction').hidden=true;$('continue-btn').hidden=false;
  $('continue-btn').innerHTML=`${nextLabel||(current===steps.length-1?'Finish the day':'Next step')} <span>→</span>`;
- setStatus(`${step.title} complete. Dolly is comfortable.`);
+ setStatus(step.done);
  const pct=Math.round((current+1)/steps.length*100);$('score').textContent=`${pct}%`;$('meter-fill').style.width=`${pct}%`;
  setDolly('happy');$('speech').textContent=speech;$('pasture').classList.add('celebrate');successSound();setTimeout(()=>$('pasture').classList.remove('celebrate'),900);
 }

@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Natural Flavors in Re-Lyte</title>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("../../font/drive-download-20260817T221509Z-1-001/Montserrat-Regular.ttf");
+        font-weight: 400;
+      }
+
+      @font-face {
+        font-family: "Montserrat";
+        src: url("../../font/drive-download-20260817T221509Z-1-001/Montserrat-SemiBold.ttf");
+        font-weight: 600;
+      }
+
+      @font-face {
+        font-family: "Montserrat";
+        src: url("../../font/drive-download-20260817T221509Z-1-001/Montserrat-Bold.ttf");
+        font-weight: 700;
+      }
+
+      :root {
+        --teal: #0c5660;
+        --teal-dark: #093f47;
+        --orange: #ef6c3e;
+        --orange-soft: #fff0e9;
+        --ink: #173a42;
+        --muted: #5d7277;
+        --line: #d8e5e3;
+        --paper: #ffffff;
+        --soft: #f0f6f3;
+        --shadow: 0 18px 48px rgba(13, 70, 79, 0.13);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { color-scheme: light; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(12px, 3vw, 34px);
+        background: transparent;
+        color: var(--ink);
+        font-family: "Montserrat", "Avenir Next", Arial, sans-serif;
+      }
+
+      .module {
+        width: min(980px, 100%);
+        height: 760px;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        perspective: 1400px;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: clamp(24px, 4vw, 38px) clamp(28px, 5vw, 52px);
+        background: var(--teal);
+        color: #fff;
+        max-height: 280px;
+        opacity: 1;
+        transition: max-height 360ms cubic-bezier(.22, 1, .36, 1), padding 360ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 260px;
+        height: 260px;
+        right: -68px;
+        top: -105px;
+        border: 46px solid rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #ffb092;
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 16ch;
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 3.25rem);
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+
+      .hero-copy {
+        max-width: 68ch;
+        margin: 14px 0 0;
+        color: #e7f3f2;
+        font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+        line-height: 1.65;
+      }
+
+      .content {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(14px, 2.5vw, 24px);
+        background: var(--soft);
+      }
+
+      .module.has-open {
+        grid-template-rows: 0 minmax(0, 1fr);
+      }
+
+      .module.has-open .hero {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .intro-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 2px 16px;
+      }
+
+      .intro-row p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+      .collapse-all {
+        display: none;
+        flex: 0 0 auto;
+        border: 0;
+        padding: 8px 0;
+        background: transparent;
+        color: var(--teal);
+        font: 700 0.78rem/1 "Montserrat", sans-serif;
+        cursor: pointer;
+      }
+
+      .collapse-all:hover { color: var(--orange); }
+
+      .accordion {
+        min-height: 0;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 8px;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: gap 360ms ease;
+      }
+
+      .module.has-open .accordion { gap: 0; }
+
+      .topic-switcher { display: none; }
+      .module[data-view="tabs"].has-open .topic-switcher {
+        display: flex;
+        overflow-x: auto;
+        padding: 4px;
+        margin-bottom: 8px;
+      }
+      .topic-switcher button {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 6px;
+        flex: 1 0 106px;
+        padding: 4px 6px;
+        border: 0;
+        background: transparent;
+        color: var(--teal);
+        font: 600 .75rem/1.25 "Montserrat", sans-serif;
+        cursor: pointer;
+      }
+      .topic-switcher button:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: var(--line);
+      }
+      .topic-step {
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--teal);
+        border-radius: 50%;
+        background: var(--paper);
+      }
+      .topic-switcher button[aria-current="true"] .topic-step {
+        background: var(--teal);
+        color: white;
+        box-shadow: 0 0 0 3px rgb(12 86 96 / 20%);
+        animation: step-pulse 420ms ease-out;
+      }
+      @keyframes step-pulse {
+        0% { transform: scale(.9); box-shadow: 0 0 0 0 rgb(12 86 96 / 40%); }
+        45% { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(12 86 96 / 22%); }
+        100% { transform: scale(1); box-shadow: 0 0 0 3px rgb(12 86 96 / 20%); }
+      }
+      .module[data-view="tabs"].has-open .item.is-open { animation: none; }
+      .module[data-view="tabs"].has-open .accordion { position: relative; }
+      .module[data-view="tabs"].has-open .item { transition: none; }
+      .module[data-view="tabs"].has-open .item:not(.is-open) { display: none; }
+      .module[data-view="tabs"] .panel { transition: none; }
+      .module[data-view="tabs"].has-open .slide-out {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .module[data-view="tabs"] .panel-inner { touch-action: pan-y pinch-zoom; }
+
+      .reading-dialog {
+        width: min(780px, calc(100% - 24px));
+        max-height: min(640px, calc(100% - 24px));
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .reading-dialog[open] { animation: dialog-expand 340ms cubic-bezier(.22, 1, .36, 1) both; }
+      .reading-dialog[open].is-closing { animation: dialog-shrink 220ms ease-in both; }
+      @keyframes dialog-shrink {
+        from { opacity: 1; transform: translateY(0) scale(1); }
+        to { opacity: 0; transform: translateY(24px) scale(.78); }
+      }
+      @keyframes dialog-expand {
+        from { opacity: 0; transform: translateY(24px) scale(.78); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .reading-dialog::backdrop { background: rgb(9 63 71 / 55%); }
+      .reading-dialog header {
+        position: sticky;
+        top: 0;
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: start;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .reading-dialog h2 { margin: 0; align-self: center; font-size: clamp(1.15rem, 3vw, 1.5rem); }
+      .reading-dialog button {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--soft);
+        color: var(--teal);
+        font: 1.5rem/1 sans-serif;
+        cursor: pointer;
+      }
+      .reading-dialog .panel-copy { padding-top: 16px; }
+
+      .module.has-open .intro-row p { display: none; }
+
+      .module.has-open .intro-row {
+        min-height: 38px;
+        justify-content: flex-start;
+        margin-bottom: 10px;
+      }
+
+      .module.has-open .collapse-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 14px;
+        border: 1px solid rgba(12, 86, 96, 0.22);
+        border-radius: 999px;
+        background: #fff;
+      }
+
+      .module.has-open .collapse-all::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+      }
+
+      .item {
+        min-height: 60px;
+        display: flex;
+        flex: 0 0 60px;
+        flex-direction: column;
+        max-height: 760px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--paper);
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transform-origin: center;
+        transition:
+          flex 420ms cubic-bezier(.22, 1, .36, 1),
+          min-height 420ms cubic-bezier(.22, 1, .36, 1),
+          max-height 420ms cubic-bezier(.22, 1, .36, 1),
+          opacity 260ms ease,
+          transform 420ms cubic-bezier(.22, 1, .36, 1),
+          border-color 180ms ease,
+          border-width 360ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .item.is-open {
+        flex: 1 1 auto;
+        border-color: rgba(12, 86, 96, 0.34);
+        box-shadow: 0 8px 24px rgba(13, 70, 79, 0.08);
+      }
+
+      .module.has-open .item:not(.is-open) {
+        min-height: 0;
+        max-height: 0;
+        flex: 0 1 0;
+        border-width: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(20px) scale(.96);
+      }
+
+      .module.has-open .item.is-open {
+        min-height: 0;
+        flex: 1 1 100%;
+        animation: card-flip-open 620ms cubic-bezier(.22, 1, .36, 1);
+      }
+
+      .module.has-open .item.is-open .trigger {
+        min-height: 72px;
+        padding-block: 12px;
+        border-bottom: 1px solid var(--line);
+        cursor: default;
+      }
+
+      .module.has-open .item.is-open .label strong { font-size: clamp(1.05rem, 2.4vw, 1.35rem); }
+
+      .module.has-open .item.is-open .action-cue { display: none; }
+
+      .trigger {
+        width: 100%;
+        min-height: 58px;
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) max-content;
+        align-items: center;
+        gap: 14px;
+        border: 0;
+        padding: 8px 18px;
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .trigger:hover { background: #fbfdfc; }
+      .trigger:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+      .number {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--orange-soft);
+        color: var(--orange);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .label strong { display: block; color: var(--teal); font-size: clamp(0.96rem, 2vw, 1.08rem); line-height: 1.25; }
+      .label small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+
+      .action-cue {
+        min-width: 112px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--teal);
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+      }
+
+      .card-stack { position: relative; width: 17px; height: 15px; flex: 0 0 auto; }
+
+      .card-stack::before,
+      .card-stack::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 9px;
+        border: 1.5px solid currentColor;
+        border-radius: 2px;
+        background: var(--soft);
+      }
+
+      .card-stack::before { left: 1px; top: 1px; transform: rotate(-7deg); opacity: .55; }
+      .card-stack::after { right: 0; bottom: 0; background: inherit; }
+
+      .trigger:hover .action-cue { background: var(--orange); color: #fff; transform: translateY(-1px); }
+      .trigger:hover .card-stack::before,
+      .trigger:hover .card-stack::after { background: var(--orange); }
+
+      .panel {
+        min-height: 0;
+        flex: 1;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .item.is-open .panel { opacity: 1; }
+
+      .panel-inner {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: rgba(12, 86, 96, 0.35) transparent;
+        scrollbar-width: thin;
+      }
+
+      .panel-copy {
+        padding: 4px clamp(18px, 4vw, 74px) 28px;
+        color: #304e54;
+        font-family: "Avenir", "Avenir Next", Arial, sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      .panel-copy p { margin: 0 0 14px; }
+      .panel-copy p:last-child { margin-bottom: 0; }
+      .panel-copy h3 { margin: 22px 0 8px; color: var(--teal); font: 700 1rem/1.3 "Montserrat", sans-serif; }
+      .panel-copy ul { margin: 10px 0 0; padding-left: 1.25rem; }
+      .panel-copy li { margin: 6px 0; padding-left: 4px; }
+
+      .callout {
+        margin: 18px 0;
+        padding: 16px 18px;
+        border-left: 4px solid var(--orange);
+        border-radius: 0 12px 12px 0;
+        background: var(--orange-soft);
+        color: var(--ink);
+      }
+
+      .fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+      .fact { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfc; }
+      .fact h3 { margin-top: 0; }
+      .fact p { margin: 0; font-size: 0.94rem; }
+
+      .percentage {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 2px 0 16px;
+        color: var(--teal);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+      }
+
+      .percentage b { color: var(--orange); font-size: 2rem; line-height: 1; }
+
+      @keyframes card-flip-open {
+        0% { transform: rotateY(0deg); }
+        42% { transform: rotateY(82deg) scale(.97); }
+        43% { transform: rotateY(-82deg) scale(.97); }
+        100% { transform: rotateY(0deg) scale(1); }
+      }
+
+      @media (max-width: 620px) {
+        body { padding: 8px; }
+        .module { height: 720px; border-radius: 18px; }
+        .hero { padding: 22px; }
+        .hero-copy { font-size: 0.94rem; line-height: 1.5; }
+        .content { padding: 12px; }
+        .intro-row { margin-bottom: 10px; }
+        .item { min-height: 56px; flex-basis: 56px; }
+        .trigger { min-height: 54px; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; }
+        .number { width: 36px; height: 36px; }
+        .label small { display: none; }
+        .action-cue { min-width: 42px; width: 42px; padding: 9px; }
+        .action-cue-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .panel-copy { padding: 4px 16px 22px; font-size: 1rem; line-height: 1.55; }
+        .fact-grid { grid-template-columns: 1fr; }
+        .intro-row { align-items: flex-start; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .topic-switcher button[aria-current="true"] .topic-step { animation: none; }
+        .reading-dialog[open], .reading-dialog[open].is-closing { animation: none; }
+        .item, .panel, .action-cue { transition: none; }
+        .module.has-open .item.is-open { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="module">
+      <header class="hero">
+        <p class="eyebrow">Inside the formula</p>
+        <h1>Natural Flavors in Re-Lyte</h1>
+        <p class="hero-copy">A transparent look at why we use natural flavors, how they are made, and the quality standards behind every Re-Lyte flavor.</p>
+      </header>
+
+      <section class="content" aria-label="Natural flavor information">
+        <div class="intro-row">
+          <p>Select a topic to explore. Only one section opens at a time.</p>
+          <button class="collapse-all" type="button" id="collapse-all">Back to all topics</button>
+        </div>
+
+        <nav class="topic-switcher" aria-label="Switch topic"></nav>
+        <div class="accordion">
+          <article class="item">
+            <button class="trigger" type="button" id="trigger-why" aria-expanded="false" aria-controls="panel-why">
+              <span class="number" aria-hidden="true">01</span>
+              <span class="label"><strong>Why do we use natural flavors?</strong><small>Quality, taste, and accessibility</small></span>
+              <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
+            </button>
+            <div class="panel" id="panel-why" role="region" aria-labelledby="trigger-why" inert>
+              <div class="panel-inner"><div class="panel-copy">
+                <p>We believe flavor is an important part of product quality. A product can have great ingredients and health benefits, but if people don’t like drinking it, they probably won’t use it regularly. That’s why we chose natural flavors: to create a better-tasting alternative to conventional sports drinks without compromising the standards we set for the product.</p>
+                <p>In a perfect world, we’d flavor Re-Lyte only with fruit. We learned that wasn’t feasible for three main reasons:</p>
+                <div class="fact-grid">
+                  <div class="fact"><h3>Quality</h3><p>It takes a lot of dried fruit to flavor a product, which affects shelf life and makes it difficult to mix.</p></div>
+                  <div class="fact"><h3>Taste</h3><p>Dehydrating fruit and turning it into powder alters its taste, so pure dehydrated fruit can produce an unusual flavor.</p></div>
+                  <div class="fact"><h3>Price</h3><p>Using only dehydrated fruit would make Re-Lyte much more expensive and inaccessible for many customers.</p></div>
+                  <div class="fact"><h3>Consistency</h3><p>Flavor houses create proprietary blends from natural sources to restore and round out flavor in the final product.</p></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <button class="trigger" type="button" id="trigger-how" aria-expanded="false" aria-controls="panel-how">
+              <span class="number" aria-hidden="true">02</span>
+              <span class="label"><strong>How natural flavors work</strong><small>Sources, extraction, and proprietary blends</small></span>
+              <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
+            </button>
+            <div class="panel" id="panel-how" role="region" aria-labelledby="trigger-how" inert>
+              <div class="panel-inner"><div class="panel-copy">
+                <p>Everything in the world is made up of chemicals. Natural flavors are made from the specific chemical compounds that create the flavor profile we’re looking for.</p>
+                <p>They are created by extracting desired compounds from natural sources—such as spices, fruits, vegetables, barks, flowers, dairy, or meat—and combining them into a specific flavor profile. Extraction methods can include distillation, heating, roasting, steaming, fermentation, and solvents.</p>
+                <div class="callout">To remain stable, natural flavors can include 80–90% non-flavor ingredients such as solvents, preservatives, or emulsifiers like propylene glycol or maltodextrin.</div>
+                <p>Because these blends are proprietary to flavor houses, we don’t know every component in Re-Lyte’s natural flavors. We can request information about specific ingredients, however, and we work closely with our suppliers to meet our quality standards.</p>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <button class="trigger" type="button" id="trigger-inside" aria-expanded="false" aria-controls="panel-inside">
+              <span class="number" aria-hidden="true">03</span>
+              <span class="label"><strong>What they contain</strong><small>Solvents, fruit ingredients, essential oils, and corn</small></span>
+              <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
+            </button>
+            <div class="panel" id="panel-inside" role="region" aria-labelledby="trigger-inside" inert>
+              <div class="panel-inner"><div class="panel-copy">
+                <h3>Solvents</h3>
+                <p>Extraction solvents pull specific ingredients or flavors from plants, herbs, or other raw materials. Think of vanilla extract: alcohol acts as a solvent that breaks down the vanilla bean and releases flavor. Once extraction is complete, most of the solvent is usually removed, leaving the concentrated ingredient used in the final product.</p>
+                <p>Each Re-Lyte flavor uses a unique combination. Our natural flavors typically use water, ethanol, and sometimes supercritical CO₂. They are used in accordance with good manufacturing practices and FDA guidelines.</p>
+                <h3>Some fruit ingredients</h3>
+                <p>Re-Lyte contains some fruit-derived ingredients. If you’re allergic to a fruit listed in a flavor—such as strawberry in Mixed Berry or Strawberry Lemonade, or pineapple in Piña Colada or Pineapple Orange—it’s a good idea to avoid that flavor.</p>
+                <h3>Essential oils</h3>
+                <p>Essential oils can be end products of flavor extraction. For example, lime flavor is predominantly lime essential oil.</p>
+                <h3>Corn</h3>
+                <p>Re-Lyte natural flavors contain trace amounts of non-GMO corn and tapioca maltodextrin, which serve as emulsifiers.</p>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <button class="trigger" type="button" id="trigger-no" aria-expanded="false" aria-controls="panel-no">
+              <span class="number" aria-hidden="true">04</span>
+              <span class="label"><strong>What they do not contain</strong><small>Our standards and ingredient no-gos</small></span>
+              <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
+            </button>
+            <div class="panel" id="panel-no" role="region" aria-labelledby="trigger-no" inert>
+              <div class="panel-inner"><div class="panel-copy">
+                <p>We have worked closely with our flavor house to establish an extensive list of ingredients and processing aids we do not allow in our flavors. A few of our no-gos are:</p>
+                <ul>
+                  <li>Vegetable oil solvents</li>
+                  <li>Sulfites</li>
+                  <li>Hexanes</li>
+                  <li>Kerosene derivatives</li>
+                  <li>Polysorbate 80</li>
+                  <li>BHA or BHT</li>
+                  <li>Whey protein concentrate</li>
+                </ul>
+                <h3>Soy</h3>
+                <p>Soy is not explicitly included in Re-Lyte, though it is present in the production facility. Cross-contamination is a potential risk for people who are extremely sensitive.</p>
+                <h3>Diacetyl and yeast extract</h3>
+                <p>We can’t confirm with 100% certainty that Re-Lyte does not contain these ingredients, but their presence is unlikely because they are primarily used in savory and buttery flavors—not fruity flavors.</p>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <button class="trigger" type="button" id="trigger-bottom-line" aria-expanded="false" aria-controls="panel-bottom-line">
+              <span class="number" aria-hidden="true">05</span>
+              <span class="label"><strong>The pros outweigh the cons</strong><small>Our bottom line and flavor-free alternatives</small></span>
+              <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
+            </button>
+            <div class="panel" id="panel-bottom-line" role="region" aria-labelledby="trigger-bottom-line" inert>
+              <div class="panel-inner"><div class="panel-copy">
+                <div class="percentage"><b>1–2%</b><span>of the total Re-Lyte formula</span></div>
+                <p>We chose natural flavors intentionally—not to cut corners, but to create a high-quality electrolyte product that people genuinely enjoy drinking. Because natural flavors make up such a small part of the total formula, we view the potential drawbacks as a fair trade-off for Re-Lyte’s benefits.</p>
+                <p>We respect that some consumers prefer completely unsweetened products without added flavors. That’s why we created capsules and an unflavored Re-Lyte option. We’ve also published recipes for making your own electrolyte drink with Real Salt.</p>
+                <div class="callout">We don’t believe the cleanest possible ingredient list is automatically the best product for everyone. Our goal is to meet people halfway with an electrolyte formula that prioritizes both quality and taste.</div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="reading-dialog" aria-labelledby="reading-title">
+      <header>
+        <h2 id="reading-title"></h2>
+        <form method="dialog"><button autofocus aria-label="Close topic">×</button></form>
+      </header>
+      <div class="reading-body"></div>
+    </dialog>
+
+    <script>
+      (function () {
+        const module = document.querySelector(".module");
+        const items = Array.from(document.querySelectorAll(".item"));
+        const collapseButton = document.getElementById("collapse-all");
+        const switcher = document.querySelector(".topic-switcher");
+        const dialog = document.querySelector(".reading-dialog");
+        const view = new URLSearchParams(location.search).get("view");
+        module.dataset.view = view === "tabs" || view === "modal" ? view : "flip";
+        let activeItem;
+        let slide;
+        let outgoing;
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+        function closeDialog(event) {
+          event.preventDefault();
+          if (dialog.classList.contains("is-closing")) return;
+          if (reducedMotion.matches) {
+            dialog.close();
+            return;
+          }
+          dialog.classList.add("is-closing");
+          Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(function () {
+            dialog.close();
+            dialog.classList.remove("is-closing");
+          });
+        }
+
+        dialog.addEventListener("submit", closeDialog);
+        dialog.addEventListener("cancel", closeDialog);
+
+        const tabLabels = ["Why we use them", "How they work", "What’s inside", "What’s excluded", "The trade-offs"];
+        const topicButtons = items.map(function (item, index) {
+          const button = document.createElement("button");
+          button.type = "button";
+          const step = document.createElement("span");
+          step.className = "topic-step";
+          step.setAttribute("aria-hidden", "true");
+          step.textContent = String(index + 1);
+          button.append(step, tabLabels[index]);
+          button.addEventListener("click", function () { showTopic(item); });
+          if (view === "tabs") switcher.append(button);
+          return button;
+        });
+
+        function setOpen(item, open) {
+          const trigger = item.querySelector(".trigger");
+          const panel = item.querySelector(".panel");
+          item.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.inert = !open;
+        }
+
+        function closeAll(except) {
+          items.forEach(function (item) {
+            if (item !== except) setOpen(item, false);
+          });
+        }
+
+        function showTopic(item) {
+          const previousIndex = items.indexOf(activeItem);
+          const nextIndex = items.indexOf(item);
+          const switching = view === "tabs" && module.classList.contains("has-open");
+          if (switching && previousIndex === nextIndex) return;
+          slide?.cancel();
+          outgoing?.remove();
+          if (switching && !reducedMotion.matches) {
+            const previous = activeItem;
+            const snapshot = previous.cloneNode(true);
+            snapshot.classList.add("slide-out");
+            snapshot.inert = true;
+            snapshot.setAttribute("aria-hidden", "true");
+            snapshot.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+            previous.parentElement.append(snapshot);
+            snapshot.querySelector(".panel-inner").scrollTop = previous.querySelector(".panel-inner").scrollTop;
+            outgoing = snapshot;
+          }
+          activeItem = item;
+          if (view === "modal") {
+            dialog.querySelector("h2").textContent = item.querySelector(".label strong").textContent;
+            dialog.querySelector(".reading-body").replaceChildren(item.querySelector(".panel-copy").cloneNode(true));
+            dialog.showModal();
+            dialog.scrollTop = 0;
+            return;
+          }
+          closeAll(item);
+          setOpen(item, true);
+          module.classList.add("has-open");
+          items.forEach(function (topic, index) {
+            topic.inert = topic !== item;
+            topicButtons[index].setAttribute("aria-current", String(topic === item));
+          });
+          item.querySelector(".panel-inner").scrollTop = 0;
+          if (switching) {
+            topicButtons[nextIndex].scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (outgoing?.isConnected) {
+              const distance = nextIndex > previousIndex ? 100 : -100;
+              const timing = { duration: 300, easing: "cubic-bezier(.22, 1, .36, 1)" };
+              const snapshot = outgoing;
+              slide = item.animate([{ transform: `translateX(${distance}%)` }, { transform: "translateX(0)" }], timing);
+              snapshot.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-distance}%)` }], timing)
+                .finished.then(() => snapshot.remove(), () => snapshot.remove());
+            }
+          }
+          if (view !== "tabs" || !switcher.contains(document.activeElement)) {
+            collapseButton.focus();
+          }
+        }
+
+        function showAllTopics() {
+          slide?.cancel();
+          outgoing?.remove();
+          closeAll();
+          module.classList.remove("has-open");
+          items.forEach(function (item) { item.inert = false; });
+          activeItem?.querySelector(".trigger").focus();
+        }
+
+        items.forEach(function (item, index) {
+          const trigger = item.querySelector(".trigger");
+          if (view === "tabs") {
+            const panel = item.querySelector(".panel-inner");
+            let start;
+            panel.addEventListener("touchstart", function (event) {
+              start = event.touches.length === 1 ? event.touches[0] : null;
+            }, { passive: true });
+            panel.addEventListener("touchcancel", function () { start = null; });
+            panel.addEventListener("touchend", function (event) {
+              if (!start || event.touches.length) return;
+              const end = event.changedTouches[0];
+              const dx = end.clientX - start.clientX;
+              const dy = end.clientY - start.clientY;
+              start = null;
+              if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+              const next = items[index + (dx < 0 ? 1 : -1)];
+              if (next) showTopic(next);
+            }, { passive: true });
+          }
+          trigger.addEventListener("click", function () {
+            if (!module.classList.contains("has-open")) showTopic(item);
+          });
+
+          trigger.addEventListener("keydown", function (event) {
+            if (module.classList.contains("has-open")) return;
+            let nextIndex = null;
+            if (event.key === "ArrowDown") nextIndex = (index + 1) % items.length;
+            if (event.key === "ArrowUp") nextIndex = (index - 1 + items.length) % items.length;
+            if (event.key === "Home") nextIndex = 0;
+            if (event.key === "End") nextIndex = items.length - 1;
+            if (nextIndex !== null) {
+              event.preventDefault();
+              items[nextIndex].querySelector(".trigger").focus();
+            }
+          });
+        });
+
+        collapseButton.addEventListener("click", showAllTopics);
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && module.classList.contains("has-open")) {
+            showAllTopics();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
