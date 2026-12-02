@@ -478,11 +478,13 @@
         body { padding: 8px; }
         .module { height: auto; grid-template-rows: auto auto; border-radius: 18px; }
         .module.has-open { grid-template-rows: 0 auto; }
-        .hero { padding: 18px 22px; }
-        .hero-copy { font-size: 0.94rem; line-height: 1.5; }
+        .hero { max-height: none; padding: 16px 18px; }
+        .hero h1 { font-size: clamp(1.35rem, 5.8vw, 1.8rem); line-height: 1.12; }
+        .hero-copy { margin-top: 8px; font-size: 0.85rem; line-height: 1.45; }
         .content { padding: 12px; }
         .intro-row { margin-bottom: 10px; }
-        .item { min-height: 56px; flex-basis: 56px; }
+        .intro-row p { font-size: 0.8rem; }
+        .item { min-height: 0; flex-basis: auto; }
         .module.has-open .item.is-open { flex: 0 0 auto; max-height: none; }
         .item:not(.is-open) .panel { display: none; }
         .panel-inner { height: auto; overflow: visible; }
@@ -494,10 +496,11 @@
         .reading-dialog header { z-index: 1; }
         .trigger { min-height: 54px; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; }
         .number { width: 36px; height: 36px; }
+        .label strong { font-size: 0.875rem; }
         .label small { display: none; }
         .action-cue { min-width: 42px; width: 42px; padding: 9px; }
         .action-cue-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        .panel-copy { padding: 4px 16px 22px; font-size: 1rem; line-height: 1.55; }
+        .panel-copy { padding: 4px 16px 22px; font-size: 0.9375rem; line-height: 1.55; }
         .fact-grid { grid-template-columns: 1fr; }
         .intro-row { align-items: flex-start; }
       }
