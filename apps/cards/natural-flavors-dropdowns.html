@@ -53,6 +53,7 @@
         width: min(980px, 100%);
         height: 760px;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
         margin: 0 auto;
         overflow: hidden;
@@ -64,10 +65,8 @@
       }
 
       .hero {
-        position: relative;
-        isolation: isolate;
         overflow: hidden;
-        padding: clamp(24px, 4vw, 38px) clamp(28px, 5vw, 52px);
+        padding: clamp(18px, 3vw, 28px) clamp(28px, 5vw, 52px);
         background: var(--teal);
         color: #fff;
         max-height: 280px;
@@ -75,34 +74,14 @@
         transition: max-height 360ms cubic-bezier(.22, 1, .36, 1), padding 360ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
       }
 
-      .hero::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 260px;
-        height: 260px;
-        right: -68px;
-        top: -105px;
-        border: 46px solid rgba(255, 255, 255, 0.06);
-        border-radius: 50%;
-      }
-
-      .eyebrow {
-        margin: 0 0 10px;
-        color: #ffb092;
-        font-size: 0.73rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
       h1 {
-        max-width: 16ch;
         margin: 0;
         font-size: clamp(2rem, 4.5vw, 3.25rem);
         line-height: 1;
         letter-spacing: -0.045em;
       }
+
+      .hero h1 span { white-space: nowrap; }
 
       .hero-copy {
         max-width: 68ch;
@@ -497,12 +476,22 @@
 
       @media (max-width: 620px) {
         body { padding: 8px; }
-        .module { height: 720px; border-radius: 18px; }
-        .hero { padding: 22px; }
+        .module { height: auto; grid-template-rows: auto auto; border-radius: 18px; }
+        .module.has-open { grid-template-rows: 0 auto; }
+        .hero { padding: 18px 22px; }
         .hero-copy { font-size: 0.94rem; line-height: 1.5; }
         .content { padding: 12px; }
         .intro-row { margin-bottom: 10px; }
         .item { min-height: 56px; flex-basis: 56px; }
+        .module.has-open .item.is-open { flex: 0 0 auto; max-height: none; }
+        .item:not(.is-open) .panel { display: none; }
+        .panel-inner { height: auto; overflow: visible; }
+        .reading-dialog {
+          max-height: calc(100dvh - 24px);
+          overflow-y: auto;
+          overscroll-behavior-y: contain;
+        }
+        .reading-dialog header { z-index: 1; }
         .trigger { min-height: 54px; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; }
         .number { width: 36px; height: 36px; }
         .label small { display: none; }
@@ -524,8 +513,7 @@
   <body>
     <main class="module">
       <header class="hero">
-        <p class="eyebrow">Inside the formula</p>
-        <h1>Natural Flavors in Re-Lyte</h1>
+        <h1>Natural Flavors in <span>Re-Lyte</span></h1>
         <p class="hero-copy">A transparent look at why we use natural flavors, how they are made, and the quality standards behind every Re-Lyte flavor.</p>
       </header>
 
@@ -545,14 +533,13 @@
             </button>
             <div class="panel" id="panel-why" role="region" aria-labelledby="trigger-why" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <p>We believe flavor is an important part of product quality. A product can have great ingredients and health benefits, but if people don’t like drinking it, they probably won’t use it regularly. That’s why we chose natural flavors: to create a better-tasting alternative to conventional sports drinks without compromising the standards we set for the product.</p>
-                <p>In a perfect world, we’d flavor Re-Lyte only with fruit. We learned that wasn’t feasible for three main reasons:</p>
-                <div class="fact-grid">
-                  <div class="fact"><h3>Quality</h3><p>It takes a lot of dried fruit to flavor a product, which affects shelf life and makes it difficult to mix.</p></div>
-                  <div class="fact"><h3>Taste</h3><p>Dehydrating fruit and turning it into powder alters its taste, so pure dehydrated fruit can produce an unusual flavor.</p></div>
-                  <div class="fact"><h3>Price</h3><p>Using only dehydrated fruit would make Re-Lyte much more expensive and inaccessible for many customers.</p></div>
-                  <div class="fact"><h3>Consistency</h3><p>Flavor houses create proprietary blends from natural sources to restore and round out flavor in the final product.</p></div>
-                </div>
+                <p>We believe flavor is an important part of product quality. A product can have great ingredients and health benefits, but if people don't like drinking it, they probably won’t use it regularly.</p>
+                <p>That's why we chose to use natural flavors: to create a better-tasting alternative to conventional sports drinks without compromising the standards we set for the product.</p>
+                <p>In a perfect world, we’d flavor Re-Lyte only with fruit. But we learned that wasn’t feasible for a few reasons.</p>
+                <p>First, quality. It takes a LOT of dried fruit to flavor a product, which affects the shelf life and makes it hard to mix.</p>
+                <p>Secondly, dehydrating fruit and turning it into powder alters the taste, so flavoring a product with pure dehydrated fruit often tastes weird.</p>
+                <p>And finally, price. If dehydrated fruit were the only flavoring, we would have to sell Re-Lyte at a much higher price, making it inaccessible for many customers.</p>
+                <p>To restore and round out flavor in the end products, flavor houses often develop proprietary blends of flavors from natural sources.</p>
               </div></div>
             </div>
           </article>
@@ -565,10 +552,12 @@
             </button>
             <div class="panel" id="panel-how" role="region" aria-labelledby="trigger-how" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <p>Everything in the world is made up of chemicals. Natural flavors are made from the specific chemical compounds that create the flavor profile we’re looking for.</p>
-                <p>They are created by extracting desired compounds from natural sources—such as spices, fruits, vegetables, barks, flowers, dairy, or meat—and combining them into a specific flavor profile. Extraction methods can include distillation, heating, roasting, steaming, fermentation, and solvents.</p>
-                <div class="callout">To remain stable, natural flavors can include 80–90% non-flavor ingredients such as solvents, preservatives, or emulsifiers like propylene glycol or maltodextrin.</div>
-                <p>Because these blends are proprietary to flavor houses, we don’t know every component in Re-Lyte’s natural flavors. We can request information about specific ingredients, however, and we work closely with our suppliers to meet our quality standards.</p>
+                <p>As we know, everything in the world is made up of chemicals. Natural flavors are comprised of the specific chemical compounds that have the specific flavor profile we’re going for.</p>
+                <p>“Natural flavors” are created by extracting the desired chemical compounds from natural sources, such as spices, fruits, vegetables, barks, flowers, dairy, meat, etc., and combining them into a specific flavor profile.</p>
+                <p>There are many extraction methods used in natural flavor creation, including distillation, heating/roasting/steaming, fermentation, solvents, etc.</p>
+                <p>To keep these flavors stable, natural flavors can include 80% to 90% non-flavor ingredients like solvents, preservatives, or emulsifiers like propylene glycol or maltodextrin.</p>
+                <p>Because these blends are proprietary to the flavor houses, we don’t know exactly what the Re-Lyte natural flavors are made of. This is why some people avoid natural flavoring.</p>
+                <p>We can, however, request information from our flavor house about specific ingredients, and we’ve worked closely with our suppliers to meet our quality standards.</p>
               </div></div>
             </div>
           </article>
@@ -576,19 +565,19 @@
           <article class="item">
             <button class="trigger" type="button" id="trigger-inside" aria-expanded="false" aria-controls="panel-inside">
               <span class="number" aria-hidden="true">03</span>
-              <span class="label"><strong>What they contain</strong><small>Solvents, fruit ingredients, essential oils, and corn</small></span>
+              <span class="label"><strong>What they contain</strong><small>Solvents, essential oils, and emulsifiers</small></span>
               <span class="action-cue" aria-hidden="true"><span class="card-stack"></span><span class="action-cue-text">View topic</span></span>
             </button>
             <div class="panel" id="panel-inside" role="region" aria-labelledby="trigger-inside" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <h3>Solvents</h3>
-                <p>Extraction solvents pull specific ingredients or flavors from plants, herbs, or other raw materials. Think of vanilla extract: alcohol acts as a solvent that breaks down the vanilla bean and releases flavor. Once extraction is complete, most of the solvent is usually removed, leaving the concentrated ingredient used in the final product.</p>
-                <p>Each Re-Lyte flavor uses a unique combination. Our natural flavors typically use water, ethanol, and sometimes supercritical CO₂. They are used in accordance with good manufacturing practices and FDA guidelines.</p>
-                <h3>Some fruit ingredients</h3>
-                <p>Re-Lyte contains some fruit-derived ingredients. If you’re allergic to a fruit listed in a flavor—such as strawberry in Mixed Berry or Strawberry Lemonade, or pineapple in Piña Colada or Pineapple Orange—it’s a good idea to avoid that flavor.</p>
-                <h3>Essential oils</h3>
-                <p>Essential oils can be end products of flavor extraction. For example, lime flavor is predominantly lime essential oil.</p>
-                <h3>Corn</h3>
+                <p>Here is what we know about the natural flavors in Re-Lyte.</p>
+                <p>The natural flavors in Re-Lyte do contain solvents, which play an important role in the extraction process.</p>
+                <p>Extraction solvents are substances used to pull out specific ingredients or flavors from plants, herbs, or other raw materials in food and drink production. Imagine making vanilla extract: you’d soak vanilla beans in alcohol, which acts as a solvent to break down the beans and release the flavor into the liquid.</p>
+                <p>Similarly, in large-scale food production, solvents like water, alcohol, or certain oils can be used to extract flavors, colors, or nutrients. Once they’ve done their job, most of the solvent is usually removed, leaving behind the concentrated ingredient that’s added to the final product.</p>
+                <p>Each Re-Lyte flavor uses a unique combination of solvents to extract natural flavors effectively.</p>
+                <p>Our natural flavors typically use water, ethanol, and sometimes supercritical CO2 as extraction solvents, depending on the specific flavor.</p>
+                <p>All the solvents in our natural flavors are used in accordance with good manufacturing practices and FDA guidelines to ensure they are safe, consistently produced, and meet quality standards.</p>
+                <p>Essential oils are also present in natural flavors as the end products of flavor extraction. For example, lime flavor is predominantly lime essential oil.</p>
                 <p>Re-Lyte natural flavors contain trace amounts of non-GMO corn and tapioca maltodextrin, which serve as emulsifiers.</p>
               </div></div>
             </div>
@@ -602,20 +591,19 @@
             </button>
             <div class="panel" id="panel-no" role="region" aria-labelledby="trigger-no" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <p>We have worked closely with our flavor house to establish an extensive list of ingredients and processing aids we do not allow in our flavors. A few of our no-gos are:</p>
+                <p>We have worked closely with our flavor house to establish an extensive list of ingredients and processing aids we do NOT allow in our flavors.</p>
+                <p>Here are a few of our no-gos:</p>
                 <ul>
                   <li>Vegetable oil solvents</li>
                   <li>Sulfites</li>
                   <li>Hexanes</li>
-                  <li>Kerosene derivatives</li>
+                  <li>Kerosine derivatives</li>
                   <li>Polysorbate 80</li>
                   <li>BHA or BHT</li>
-                  <li>Whey protein concentrate</li>
+                  <li>Whey Protein Concentrate</li>
+                  <li>Soy: Soy is not explicitly included in Re-Lyte, though it’s present in the facility where Re-Lyte is produced. So, cross-contamination is a potential risk for those who are extremely sensitive.</li>
+                  <li>Diacetyl and Yeast Extract: We can’t confirm with 100% certainty that Re-Lyte does not contain these ingredients, but it’s unlikely as these are primarily used in savory and buttery flavors, not fruity flavors.</li>
                 </ul>
-                <h3>Soy</h3>
-                <p>Soy is not explicitly included in Re-Lyte, though it is present in the production facility. Cross-contamination is a potential risk for people who are extremely sensitive.</p>
-                <h3>Diacetyl and yeast extract</h3>
-                <p>We can’t confirm with 100% certainty that Re-Lyte does not contain these ingredients, but their presence is unlikely because they are primarily used in savory and buttery flavors—not fruity flavors.</p>
               </div></div>
             </div>
           </article>
@@ -628,10 +616,10 @@
             </button>
             <div class="panel" id="panel-bottom-line" role="region" aria-labelledby="trigger-bottom-line" inert>
               <div class="panel-inner"><div class="panel-copy">
-                <div class="percentage"><b>1–2%</b><span>of the total Re-Lyte formula</span></div>
-                <p>We chose natural flavors intentionally—not to cut corners, but to create a high-quality electrolyte product that people genuinely enjoy drinking. Because natural flavors make up such a small part of the total formula, we view the potential drawbacks as a fair trade-off for Re-Lyte’s benefits.</p>
-                <p>We respect that some consumers prefer completely unsweetened products without added flavors. That’s why we created capsules and an unflavored Re-Lyte option. We’ve also published recipes for making your own electrolyte drink with Real Salt.</p>
-                <div class="callout">We don’t believe the cleanest possible ingredient list is automatically the best product for everyone. Our goal is to meet people halfway with an electrolyte formula that prioritizes both quality and taste.</div>
+                <p>The bottom line: We chose natural flavors intentionally. Not because we wanted to cut corners, but because we wanted to create a high-quality electrolyte product that people genuinely enjoy drinking.</p>
+                <p>Natural flavors make up only 1–2% of the total Re-Lyte formula. Because this amount is so tiny, we view the potential drawbacks as a fair trade-off for the benefits of Re-Lyte!</p>
+                <p>We recognize that some consumers prefer completely unsweetened products with no added flavors, and we respect that preference. That’s why we created capsules and an unflavored Re-Lyte option! We’ve also published recipes for creating your own electrolyte drink with our Real Salt.</p>
+                <p>We don't believe the cleanest possible ingredient list is automatically the best product for everyone. Our intention was to meet people halfway by creating an electrolyte formula that prioritizes both quality and taste!</p>
               </div></div>
             </div>
           </article>
@@ -752,7 +740,7 @@
             }
           }
           if (view !== "tabs" || !switcher.contains(document.activeElement)) {
-            collapseButton.focus();
+            collapseButton.focus({ preventScroll: true });
           }
         }
 
