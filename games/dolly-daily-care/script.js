@@ -10,8 +10,8 @@ const steps=[
  {id:'food',short:'Breakfast',kind:'food',time:'10:00 AM',scene:'BREAKFAST TIME',title:"Breakfast: what should she eat?",copy:"It’s 10 am! Choose the foods Redmond uses to feed Dolly.",done:"A balanced breakfast helps Dolly stay healthy and supports the quality of her milk.",tip:'(Stomach rumbles)',speech:'Mmmmooo!'},
  {id:'water',short:'Water',kind:'water',time:'11:30 AM',scene:'LATE MORNING',title:"Dolly needs water",copy:"Dairy cows drink 30–50 gallons of water every day!",done:"Providing free-choice electrolytes as well as fresh water keeps Dolly hydrated.",tip:'A cow drinks 30–50 gallons of water a day.',label:'Water hose',art:'assets/tools/water-hose.png',speech:'Pant… pant… 💧'},
  {id:'friends',short:'Friends',kind:'friends',time:'12:30 PM',scene:'MIDDAY',title:"Dolly needs friends",copy:"Cows are herd animals and need other cows to stay happy and healthy.",done:"Dolly is a social creature and enjoys eating and going for water with other cows.",tip:'Cows form close friendships and get stressed when alone.',speech:'…'},
- {id:'shelter',short:'Shelter',kind:'shelter',time:'2:00 PM',scene:'AFTERNOON STORM',title:"Dolly needs shelter",copy:"It’s important to give Dolly options so she can choose where she’s comfortable.",done:"Some cows actually enjoy standing or lying in the rain!",tip:'Shade in the heat and a dry barn in the rain keep Dolly comfortable.',speech:'Brrr… it’s raining!'},
- {id:'milk-pm',short:'Milk',kind:'milk',time:'4:30 PM',scene:'LATE AFTERNOON',alarm:true,title:"Second milking",copy:"It’s 4:30 pm. We’ve cleaned Dolly’s teats again and disinfected them with iodine. She’s ready for her second milking!",done:"Now Dolly can rest all evening with an empty udder.",tip:'Cows are milked twice a day: 4:30 am and 4:30 pm.',speech:'Moooo! Hurry, please!'}
+ {id:'shelter',short:'Shelter',kind:'shelter',time:'2:00 PM',scene:'AFTERNOON STORM',title:"Dolly needs shelter",copy:"It’s important to provide Dolly options to choose her own comfort.",done:"Some cows actually enjoy standing or lying in the rain!",tip:'Shade in the heat and a dry barn in the rain keep Dolly comfortable.',speech:'Brrr… it’s raining!'},
+ {id:'milk-pm',short:'Milk',kind:'milk',time:'4:30 PM',scene:'LATE AFTERNOON',alarm:true,title:"Second milking",copy:"Dolly’s udders are clean and disinfected with iodine <strong>again</strong>. Now, she’s ready to be milked!",done:"Now, Dolly can rest all evening with an empty udder.",tip:'Cows are milked twice a day: 4:30 am and 4:30 pm.',speech:'Moooo! Hurry, please!'}
 ];
 const goodFoods=['Hydroponic fodder','Organic alfalfa hay','Redmond Conditioner®','Rolled barley','Redmond 10 Fine®','Non-GMO molasses'];
 const badFoods=['Corn','Candy bars'];
@@ -27,7 +27,7 @@ const SCENE_CLASSES=['feeding','watering','direct-milking','raining','sheltering
 function render(){
  const step=steps[current];progress=0;stepDone=false;dragging=false;
  if(step.kind==='milk')milkPulls=0;
- $('task-title').textContent=step.title;$('task-copy').textContent=step.copy;$('step-count').textContent=`${current+1} / ${steps.length}`;
+ $('task-title').textContent=step.title;$('task-copy').innerHTML=step.copy;$('step-count').textContent=`${current+1} / ${steps.length}`;
  $('continue-btn').hidden=true;$('instruction').hidden=false;
  $('speech').textContent=step.speech;
  setClock(step);
