@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Re-Lyte Saltimeter</title>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url("../../font/drive-download-20260817T221509Z-1-001/Montserrat-Regular.ttf");
+      }
+
+      @font-face {
+        font-family: Montserrat;
+        src: url("../../font/drive-download-20260817T221509Z-1-001/Montserrat-Bold.ttf");
+        font-weight: 700;
+      }
+
+      :root {
+        color-scheme: light;
+        --charcoal: #202322;
+        --cyan: #09a7c9;
+        --yellow: #ffe500;
+        --green: #3aaf2b;
+        --paper: #ffffff;
+        --mist: #f2f7f5;
+        --muted: #627276;
+        --line: #d9e5e1;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { margin: 0; min-height: 100%; }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: clamp(12px, 3vw, 32px);
+        color: var(--charcoal);
+        background: transparent;
+        font-family: Avenir, "Avenir Next", Arial, sans-serif;
+      }
+
+      button, input { font: inherit; }
+
+      .saltimeter {
+        width: min(960px, 100%);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--paper);
+        box-shadow: 0 20px 52px rgba(23, 50, 58, 0.13);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(24px, 5vw, 48px);
+        color: white;
+        background: var(--charcoal);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        right: -105px;
+        top: -120px;
+        border: 44px solid rgba(9, 167, 201, 0.16);
+        border-radius: 50%;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--cyan);
+        font: 700 0.72rem/1 Montserrat, sans-serif;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font: 700 clamp(2rem, 6vw, 4.2rem)/0.96 Montserrat, sans-serif;
+        letter-spacing: -0.05em;
+      }
+
+      .hero-copy {
+        max-width: 620px;
+        margin: 13px 0 0;
+        color: #dce4e2;
+        font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+        line-height: 1.5;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .step {
+        min-width: 0;
+        padding: clamp(24px, 4.5vw, 44px);
+      }
+
+      .step + .step { border-left: 1px solid var(--line); }
+
+      .step-label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        color: #086579;
+        font: 700 0.76rem/1.2 Montserrat, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .step-label span {
+        display: grid;
+        place-items: center;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        color: white;
+        background: #086579;
+      }
+
+      .mix-station {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 330px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: radial-gradient(circle at 50% 42%, #fff 0, #f4f8f5 55%, #e7f0eb 100%);
+      }
+
+      .bottle {
+        position: relative;
+        width: 142px;
+        height: 286px;
+        filter: drop-shadow(0 18px 14px rgba(23, 58, 63, 0.22));
+      }
+
+      .bottle-cap {
+        position: absolute;
+        z-index: 5;
+        top: 4px;
+        left: 28px;
+        width: 86px;
+        height: 67px;
+        transition: transform 450ms cubic-bezier(.2,.9,.25,1.2);
+      }
+
+      .bottle-cap::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 12px;
+        width: 62px;
+        height: 38px;
+        border: 8px solid #171919;
+        border-bottom: 0;
+        border-radius: 25px 25px 6px 6px;
+      }
+
+      .bottle-cap::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 39px;
+        border-radius: 8px 8px 12px 12px;
+        background: repeating-linear-gradient(90deg, #111 0 3px, #333 4px 6px);
+        box-shadow: inset 0 -7px #050606;
+      }
+
+      .bottle.is-open .bottle-cap { transform: translate(66px, -18px) rotate(18deg); }
+
+      .bottle-neck {
+        position: absolute;
+        top: 55px;
+        left: 42px;
+        width: 58px;
+        height: 31px;
+        border: 4px solid #586767;
+        border-radius: 7px 7px 2px 2px;
+        background: rgba(233, 238, 238, 0.7);
+      }
+
+      .bottle-body {
+        position: absolute;
+        z-index: 2;
+        left: 15px;
+        top: 77px;
+        width: 112px;
+        height: 202px;
+        overflow: hidden;
+        border: 4px solid rgba(52, 72, 73, 0.72);
+        border-radius: 21px 21px 27px 27px;
+        background: linear-gradient(90deg, rgba(90,109,109,.3), rgba(217,228,223,.4) 20%, rgba(120,141,140,.2) 60%, rgba(56,76,76,.32));
+        box-shadow: inset 9px 0 13px rgba(255,255,255,.5), inset -9px 0 14px rgba(21,45,49,.25);
+      }
+
+      .liquid {
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--water-level, 66%);
+        background: linear-gradient(90deg, rgba(73,183,208,var(--mix-strength,.58)), rgba(191,235,229,.78));
+        transition: height 280ms ease, background 280ms ease;
+      }
+
+      .liquid::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: -5%;
+        width: 110%;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(213, 244, 240, 0.8);
+      }
+
+      .powder-cloud {
+        position: absolute;
+        left: 18%;
+        top: 8%;
+        width: 64%;
+        height: 34%;
+        border-radius: 50%;
+        background: #c9df66;
+        filter: blur(9px);
+        opacity: 0;
+      }
+
+      .bottle.has-scoop .powder-cloud { animation: dissolve 1.6s ease forwards; }
+      .bottle.has-scoop { animation: bottle-pop 520ms ease; }
+
+      .brand {
+        position: absolute;
+        z-index: 2;
+        top: 45px;
+        left: 40px;
+        color: white;
+        font: 700 17px/1 Montserrat, sans-serif;
+        letter-spacing: -0.09em;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-shadow: 0 2px 3px rgba(23,55,59,.4);
+      }
+
+      .bottle-label {
+        position: absolute;
+        z-index: 2;
+        right: 14px;
+        bottom: 22px;
+        left: 14px;
+        padding: 7px 2px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 4px;
+        color: white;
+        font: 700 7px/1.25 Montserrat, sans-serif;
+        letter-spacing: .08em;
+        text-align: center;
+      }
+
+      .bottle-shine {
+        position: absolute;
+        z-index: 3;
+        top: 18px;
+        left: 12px;
+        width: 10px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(transparent, rgba(255,255,255,.6), transparent);
+        filter: blur(2px);
+      }
+
+      .scoop-button {
+        position: absolute;
+        z-index: 8;
+        right: 16px;
+        bottom: 16px;
+        padding: 11px 14px;
+        border: 0;
+        border-radius: 10px;
+        color: white;
+        background: #086579;
+        box-shadow: 0 8px 18px rgba(8,101,121,.24);
+        cursor: pointer;
+        font-weight: 700;
+        transition: 180ms ease;
+      }
+
+      .scoop-button:hover { transform: translateY(-2px); }
+      .scoop-button:focus-visible, input:focus-visible, .reset:focus-visible { outline: 4px solid rgba(9, 167, 201, 0.3); outline-offset: 3px; }
+
+      .scoop-button.is-added { background: var(--green); }
+      .scoop-button:disabled { cursor: default; opacity: .82; }
+
+      .flying-scoop {
+        position: fixed;
+        z-index: 100;
+        width: 92px;
+        height: 52px;
+        pointer-events: none;
+        filter: drop-shadow(0 8px 7px rgba(23,56,63,.3));
+        animation: scoop-travel 1.15s cubic-bezier(.3,.72,.2,1) forwards;
+      }
+
+      .scoop-handle { position: absolute; left: 35px; top: 19px; width: 62px; height: 12px; border: 2px solid #6e7c79; border-radius: 0 9px 9px 0; background: linear-gradient(#f7f6ee,#b9c2bd); }
+      .scoop-bowl { position: absolute; left: 0; top: 8px; width: 43px; height: 33px; border: 3px solid #687674; border-radius: 8px 8px 22px 22px; background: linear-gradient(150deg,#fff,#bac5c0); box-shadow: inset 0 5px 7px white; }
+      .scoop-bowl::after { content: ""; position: absolute; inset: 4px 4px 9px; border-radius: 50%; background: #d4db54; box-shadow: inset 0 4px 4px rgba(255,255,255,.5); }
+
+      .confirmation {
+        min-height: 21px;
+        margin: 11px 0 0;
+        color: #287d20;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .meter-step[aria-disabled="true"] { opacity: 0.48; }
+      .meter-step { transition: opacity 200ms ease; }
+
+      .readout {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .readout strong { color: #086579; font: 700 clamp(2.1rem, 5vw, 3.4rem)/1 Montserrat, sans-serif; }
+      .taste-result {
+        min-width: 0;
+        padding: 15px 17px;
+        border: 2px solid #a9d8df;
+        border-radius: 14px;
+        color: #086579;
+        background: linear-gradient(135deg, #eaf9fb, #f7fcf9);
+        box-shadow: 0 9px 22px rgba(8,101,121,.1);
+        font: 700 clamp(1.05rem, 2.7vw, 1.55rem)/1.08 Montserrat, sans-serif;
+        text-align: center;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .taste-result.is-changing { transform: scale(1.035); background: #fff9cf; }
+
+      .scale { position: relative; padding: 12px 0 4px; }
+
+      input[type="range"] {
+        width: 100%;
+        height: 16px;
+        margin: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--yellow), #acd52c 55%, var(--green));
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: grab;
+      }
+
+      input[type="range"]:active { cursor: grabbing; }
+      input[type="range"]:disabled { cursor: not-allowed; }
+      input[type="range"]::-webkit-slider-thumb { width: 34px; height: 42px; border: 4px solid white; border-radius: 50% 50% 50% 8px; background: var(--cyan); box-shadow: 0 3px 10px rgba(0,0,0,0.25); appearance: none; -webkit-appearance: none; transform: rotate(-45deg); }
+      input[type="range"]::-moz-range-thumb { width: 28px; height: 36px; border: 4px solid white; border-radius: 50% 50% 50% 8px; background: var(--cyan); box-shadow: 0 3px 10px rgba(0,0,0,0.25); transform: rotate(-45deg); }
+
+      .ticks, .flavor-labels { display: flex; justify-content: space-between; }
+      .ticks { margin-top: 16px; font: 700 0.82rem Montserrat, sans-serif; }
+      .flavor-labels { margin-top: 24px; color: var(--charcoal); font: 700 clamp(0.8rem, 2vw, 1rem) Montserrat, sans-serif; text-transform: uppercase; }
+
+      .mix-note {
+        margin: 20px 0 0;
+        padding: 13px 15px;
+        border-left: 4px solid var(--cyan);
+        border-radius: 4px 10px 10px 4px;
+        color: #43585d;
+        background: #eef8fa;
+        font-size: 0.86rem;
+        line-height: 1.42;
+      }
+
+      .reset {
+        display: block;
+        margin: 15px 0 0 auto;
+        padding: 7px 0;
+        border: 0;
+        color: #086579;
+        background: transparent;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @media (max-width: 700px) {
+        .steps { grid-template-columns: 1fr; }
+        .step + .step { border-top: 1px solid var(--line); border-left: 0; }
+        .mix-station { min-height: 315px; }
+        .readout { grid-template-columns: 1fr; text-align: center; }
+      }
+
+      @keyframes dissolve { 0% { opacity: .85; transform: translateY(-25px) scale(.65); } 65% { opacity: .5; transform: translateY(70px) scale(1.35); } 100% { opacity: 0; transform: translateY(105px) scale(.7); } }
+      @keyframes bottle-pop { 45% { transform: scale(1.035); } }
+      @keyframes scoop-travel { 0% { transform: translate(-50%,-50%) rotate(-8deg) scale(.72); opacity: 0; } 18% { opacity: 1; transform: translate(-50%,-75px) rotate(-6deg); } 62% { transform: translate(calc(var(--scoop-x) - 50%),calc(var(--scoop-y) - 70px)) rotate(-8deg); } 80% { transform: translate(calc(var(--scoop-x) - 50%),calc(var(--scoop-y) - 50%)) rotate(-104deg); opacity: 1; } 100% { transform: translate(calc(var(--scoop-x) - 25%),calc(var(--scoop-y) - 80px)) rotate(-80deg) scale(.5); opacity: 0; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="saltimeter" aria-labelledby="title">
+      <header class="hero">
+        <p class="eyebrow">Re-Lyte Hydration</p>
+        <h1 id="title">Choose your salty.</h1>
+        <p class="hero-copy">Add one level scoop, then move the saltimeter to choose the amount of cold water that tastes right to you.</p>
+      </header>
+
+      <div class="steps">
+        <section class="step">
+          <p class="step-label"><span>1</span> Add your scoop</p>
+          <div class="mix-station">
+            <div class="bottle is-open" id="bottle" aria-hidden="true">
+              <span class="bottle-cap"></span>
+              <span class="bottle-neck"></span>
+              <span class="bottle-body">
+                <span class="liquid"><span class="powder-cloud"></span></span>
+                <span class="brand">RE-LYTE®</span>
+                <span class="bottle-label" id="bottleLabel">COLD WATER<br>24 OZ</span>
+                <span class="bottle-shine"></span>
+              </span>
+            </div>
+            <button class="scoop-button" id="scoopButton" type="button" aria-pressed="false">+ Add 1 level scoop</button>
+          </div>
+          <p class="confirmation" id="confirmation" aria-live="polite">Tap the scoop to add it.</p>
+        </section>
+
+        <section class="step meter-step" id="meterStep" aria-disabled="true">
+          <p class="step-label"><span>2</span> Move the saltimeter</p>
+          <div class="readout" aria-live="polite">
+            <strong><span id="ounces">24</span> oz</strong>
+            <span class="taste-result" id="taste">Balanced &amp; Refreshing</span>
+          </div>
+          <div class="scale">
+            <input id="waterAmount" type="range" min="16" max="32" value="24" step="1" disabled aria-label="Cold water amount in ounces" aria-describedby="mixNote" />
+            <div class="ticks" aria-hidden="true"><span>16 oz</span><span>24 oz</span><span>32 oz</span></div>
+            <div class="flavor-labels" aria-hidden="true"><span>Saltier</span><span>Salty</span></div>
+          </div>
+          <p class="mix-note" id="mixNote"><strong>Mix:</strong> 1 level scoop (6.8 g) with <span id="mixOunces">24</span> oz of cold water. Shake or stir well.</p>
+          <button class="reset" id="resetButton" type="button">Start over</button>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      (() => {
+        const scoopButton = document.querySelector("#scoopButton");
+        const meterStep = document.querySelector("#meterStep");
+        const waterAmount = document.querySelector("#waterAmount");
+        const ounces = document.querySelector("#ounces");
+        const mixOunces = document.querySelector("#mixOunces");
+        const taste = document.querySelector("#taste");
+        const confirmation = document.querySelector("#confirmation");
+        const resetButton = document.querySelector("#resetButton");
+        const bottle = document.querySelector("#bottle");
+        const bottleLabel = document.querySelector("#bottleLabel");
+        let resultTimer;
+
+        const tasteFor = (value) => {
+          if (value <= 19) return "Bold & Saltier";
+          if (value <= 23) return "Bright & Salty";
+          if (value <= 27) return "Balanced & Refreshing";
+          return "Light & Smooth";
+        };
+
+        const updateMeter = () => {
+          const value = Number(waterAmount.value);
+          ounces.textContent = value;
+          mixOunces.textContent = value;
+          taste.textContent = tasteFor(value);
+          bottleLabel.innerHTML = `RE-LYTE MIX<br>${value} OZ`;
+          bottle.style.setProperty("--water-level", `${50 + ((value - 16) / 16) * 30}%`);
+          bottle.style.setProperty("--mix-strength", String(.82 - ((value - 16) / 16) * .48));
+          taste.classList.add("is-changing");
+          clearTimeout(resultTimer);
+          resultTimer = setTimeout(() => taste.classList.remove("is-changing"), 180);
+        };
+
+        const animateScoop = () => {
+          const start = scoopButton.getBoundingClientRect();
+          const mouth = bottle.querySelector(".bottle-neck").getBoundingClientRect();
+          const scoop = document.createElement("span");
+          const x = mouth.left + mouth.width / 2 - start.left - start.width / 2;
+          const y = mouth.top + mouth.height / 2 - start.top - start.height / 2;
+          scoop.className = "flying-scoop";
+          scoop.innerHTML = '<span class="scoop-bowl"></span><span class="scoop-handle"></span>';
+          scoop.style.left = `${start.left + start.width / 2}px`;
+          scoop.style.top = `${start.top + start.height / 2}px`;
+          scoop.style.setProperty("--scoop-x", `${x}px`);
+          scoop.style.setProperty("--scoop-y", `${y}px`);
+          document.body.append(scoop);
+          scoop.addEventListener("animationend", () => {
+            scoop.remove();
+            bottle.classList.add("has-scoop");
+            setScoopAdded(true);
+          }, { once: true });
+        };
+
+        const setScoopAdded = (added) => {
+          scoopButton.classList.toggle("is-added", added);
+          scoopButton.setAttribute("aria-pressed", String(added));
+          scoopButton.disabled = added;
+          meterStep.setAttribute("aria-disabled", String(!added));
+          waterAmount.disabled = !added;
+          confirmation.textContent = added ? "✓ One level scoop added" : "Tap the scoop to add it.";
+          scoopButton.textContent = added ? "✓ Scoop added" : "+ Add 1 level scoop";
+          bottle.classList.toggle("is-open", !added);
+          if (!added) bottle.classList.remove("has-scoop");
+          if (added) waterAmount.focus();
+        };
+
+        scoopButton.addEventListener("click", animateScoop);
+        waterAmount.addEventListener("input", updateMeter);
+        resetButton.addEventListener("click", () => {
+          waterAmount.value = 24;
+          updateMeter();
+          setScoopAdded(false);
+          scoopButton.focus();
+        });
+
+        updateMeter();
+      })();
+    </script>
+  </body>
+</html>
